@@ -29,13 +29,26 @@ For MCP behavior changes, also run the opt-in real-world smoke test with a local
 uv run --extra mcp python scripts/smoke_mcp.py --profile default
 ```
 
+## PR Titles
+
+PR titles follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, lowercase, no trailing period. The scope is optional.
+
+- Types: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`.
+- Scopes: `auth`, `client`, `intelligence`, `safety`, `config`, `mcp`, `cli`, `adapter`, `docs`, `deps`.
+
+```
+fix(safety): deny file replacement when the upload directory is a symlink
+feat(mcp): list inline Teams chat screenshots
+```
+
+Pull requests are squash-merged, so the title becomes the commit on `main`.
+
 ## Pull Request Expectations
 
 - Keep changes focused and aligned with existing patterns.
 - Add or update tests for behavior changes.
 - Update `README.md` and `CHANGELOG.md` for user-facing changes.
 - Never commit secrets, profile directories, token caches, mailbox indexes, downloaded files, or private Microsoft 365 content.
-- Use commit prefixes such as `feat:`, `fix:`, `docs:`, `test:`, or `refactor:`.
 
 ## Security and Privacy
 
