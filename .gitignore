@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg
+.env
+.venv/
+venv/
+.DS_Store
+
+# Local MS365 profile state
+.ms365-toolkit/
+*.db
+*.sqlite
+*.sqlite3
+thread_labels.jsonl
+
+# Local browser and publishing artifacts
+.playwright-mcp/
+forms.json
+project-publishing-state.json
+mcp-project-publishing.txt
+pypi-*
+
+# Local AI client project config
+.mcp.json

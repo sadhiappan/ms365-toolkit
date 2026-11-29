@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ms365-toolkit-mcp"
+version = "0.5.0"
+description = "Installable MCP entrypoint for ms365-toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Shiv Adhiappan", email = "shivaram1190@gmail.com" },
+]
+maintainers = [
+    { name = "Shiv Adhiappan", email = "shivaram1190@gmail.com" },
+]
+keywords = ["microsoft-365", "microsoft-graph", "mcp", "teams", "email"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "ms365-toolkit[mcp]==0.5.0",
+]
+
+[project.scripts]
+ms365-toolkit-mcp = "ms365_toolkit_mcp_wrapper:main"
+
+[project.urls]
+Homepage = "https://github.com/sadhiappan/ms365-toolkit"
+Repository = "https://github.com/sadhiappan/ms365-toolkit"
+Issues = "https://github.com/sadhiappan/ms365-toolkit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ms365_toolkit_mcp_wrapper"]

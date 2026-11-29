@@ -1,0 +1,44 @@
+[auth]
+tenant_id = ""
+client_id = ""
+
+[user]
+# "me" for own mailbox, "users" for EA delegated access
+endpoint = "me"
+# Required when endpoint = "users" (e.g., "boss@example.com")
+user_principal_name = ""
+timezone = "America/Chicago"
+
+[safety]
+# Only these domains can receive emails. Prefix with . for subdomain matching.
+# Example: "example.com" = exact match, ".example.com" = matches sub.example.com
+domain_allowlist = []
+# Only these folders can be move targets (resolved to folder IDs at runtime)
+folder_allowlist = ["Archive", "Follow Up"]
+# Only files inside these absolute directories can be uploaded by replace_drive_item.
+# Empty (the default) blocks all file uploads. Symlinks are rejected.
+upload_dirs = []
+# Rate limits (per-profile, charged once per user-visible action)
+send_email_per_hour = 5
+send_email_per_day = 20
+draft_email_per_hour = 10
+draft_email_per_day = 30
+reply_email_per_hour = 5
+reply_email_per_day = 20
+forward_email_per_hour = 5
+forward_email_per_day = 20
+move_email_per_hour = 20
+flag_email_per_hour = 50
+create_event_per_hour = 5
+create_event_per_day = 20
+update_event_per_hour = 10
+respond_event_per_hour = 10
+
+[vip]
+emails = []
+domains = []
+
+[intelligence]
+critical_keywords = ["exec", "leadership", "decision", "board"]
+noise_keywords = ["ooo", "focus", "block"]
+action_keywords = ["urgent", "P1", "approve", "deadline"]

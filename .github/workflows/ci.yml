@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dev and MCP dependencies
+        run: uv sync --extra dev --extra mcp
+      - name: Check packaging versions are in sync
+        run: |
+          uv run python - <<'PY'
+          import tomllib
+          from pathlib import Path
+
+          root = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          wrap = tomllib.loads(Path("packages/ms365-toolkit-mcp/pyproject.toml").read_text())["project"]["version"]
+          assert root == wrap, f"version mismatch: root={root} wrapper={wrap}"
+          print(root)
+          PY
+      - name: Ruff
+        run: uv run ruff check src tests
+      - name: Pytest
+        run: uv run pytest tests/unit -q
+      - name: Build root wheel
+        run: uv build --wheel
+      - name: Build wrapper wheel
+        run: uv build --wheel --directory packages/ms365-toolkit-mcp

@@ -1,0 +1,99 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ms365-toolkit"
+version = "0.5.0"
+description = "Local-first Microsoft 365 email, calendar, and Teams toolkit with MCP support and guarded write flows"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Shiv Adhiappan", email = "shivaram1190@gmail.com" },
+]
+maintainers = [
+    { name = "Shiv Adhiappan", email = "shivaram1190@gmail.com" },
+]
+keywords = ["microsoft-365", "microsoft-graph", "mcp", "email", "calendar", "teams"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Email",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "structlog>=24.4,<26",
+    "msal>=1.31,<2",
+    "pyjwt>=2.8,<3",
+    "beautifulsoup4>=4.12,<5",
+    "idna>=3.15,<4",
+    "keyring>=25.0,<26",
+    "openpyxl>=3.1,<4",
+    "packaging>=24,<26",
+    "pypdf>=6.13,<7",
+    "python-docx>=1.1,<2",
+    "python-pptx>=1.0,<2",
+    "requests>=2.33,<3",
+    "urllib3>=2.7,<3",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "fastmcp>=3.0,<4",
+    "pygments>=2.20,<3",
+]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-cov>=6.0,<7",
+    "pytest-asyncio>=0.24,<1",
+    "ruff>=0.8,<1",
+    "mypy>=1.13,<2",
+    "types-openpyxl>=3.1,<4",
+]
+
+[project.scripts]
+ms365-toolkit = "ms365_toolkit.cli:main"
+ms365-toolkit-mcp = "ms365_toolkit.mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/sadhiappan/ms365-toolkit"
+Repository = "https://github.com/sadhiappan/ms365-toolkit"
+Issues = "https://github.com/sadhiappan/ms365-toolkit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ms365_toolkit"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "SIM", "TCH", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = "src"
+packages = ["ms365_toolkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: Unit tests",
+    "safety: Adversarial safety tests",
+    "integration: Integration tests",
+]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["ms365_toolkit"]
+
+[tool.coverage.report]
+fail_under = 80

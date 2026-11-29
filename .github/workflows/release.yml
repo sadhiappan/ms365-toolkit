@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v5
+      - name: Check release version
+        run: uv run python scripts/check_release_version.py
+      - name: Build root package
+        run: uv build
+      - name: Publish root package
+        run: uv publish --trusted-publishing always dist/*
+      - name: Build wrapper package
+        run: uv build --directory packages/ms365-toolkit-mcp
+      - name: Publish wrapper package
+        run: uv publish --trusted-publishing always packages/ms365-toolkit-mcp/dist/*
